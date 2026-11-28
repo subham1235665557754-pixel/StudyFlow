@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.18.1)
+project("rpguard")
+add_library(rpguard SHARED native-lib.cpp)
+target_compile_options(rpguard PRIVATE -fvisibility=hidden -O2)
+find_library(log-lib log)
+target_link_libraries(rpguard ${log-lib})

@@ -1,0 +1,40 @@
+AndroidX / modern Gradle version (AGP 8.0.2, Gradle 8.0, JDK 17, compileSdk 34).
+Open ONE folder at a time: StudyxPandaStore (store app) or StudyxPandaAdmin (admin app).
+Before building set FIREBASE_URL in Config.java (store) and Cfg.java (admin).
+The app code uses only the plain Android framework (no support/AndroidX libraries), so it is identical to the AIDE version.
+This setup was written without being able to run a build - if Gradle shows an error, send the error text.
+
+v10 SECURITY (store app only, AndroidX/Gradle version - needs NDK + CMake, so NOT for AIDE)
+ 1. The link-scrambling key (OBF_KEY) is no longer in Java; it is hidden in C++ (app/src/main/cpp/native-lib.cpp).
+    Changing the key: python3 StudyxPandaStore/tools/make_native_key.py "NEW-KEY" -> paste over kEnc[]/kLen,
+    and put the same key in Cfg.OBF_KEY of the Admin app.
+ 2. Signature check (stops re-signed / modified APKs):
+    a) Build your RELEASE apk with your own keystore and install it.
+    b) Open Developer Profile and LONG-PRESS the title: it shows a SHA-256 -> Copy.
+    c) Paste it into kExpected[] in native-lib.cpp, build the release again with the SAME keystore.
+    While kExpected is "" the check is OFF (debug builds keep working).
+ Limits: a determined attacker can still patch the APK. This raises the effort; it is not unbreakable.
+ Firebase rules (admin email only) are still the most important protection.
+
+v11 PACKAGE NAMES
+  Store app : com.studyxpanda.store
+  Admin app : com.studyxpanda.admin
+  (changed everywhere: folders, package lines, namespace/applicationId, C++ JNI names, ProGuard, Admin launch link)
+  NOTE: a new package name = a NEW app for Android. It installs next to the old studyxpanda apps and does NOT
+  update them (uninstall the old ones). Use your keystore for these new package names as usual.
+
+v12
+  Link-scrambling secret = "TG-SigmaModder" everywhere (store app C++ library, Admin app Cfg.OBF_KEY).
+  (an old saved value is ignored now). Links saved earlier with another key will look garbled: open the item
+  in the panel / Admin app and save the plain link again.
+  Upload ONE zip to the GitHub repo + release.jks + workflow file (see chat). Only ONE .zip may be in the repo.
+
+ENCRYPTION (links in Firebase)
+  Links are now stored as  enc2:<...>  = AES-256-GCM, key from PBKDF2-HMAC-SHA1("TG-SigmaModder").
+  Same format in Store app (Crypt.java), Admin app (Crypt.java).
+  Old "enc:" (xor/base64) links can still be read, but are re-saved as enc2: the next time you save them.
+  The key still has to live inside the app to decrypt, so this hides links from anyone browsing your database,
+  but it is not secret from someone who reverse-engineers the APK. Keep Firebase rules locked.
+
+WEB ADMINPANEL REMOVED (not needed). Manage everything from the Admin app.
+App secret = TG-SigmaModder  (Store: C++ library, Admin: Cfg.OBF_KEY). Both must always be identical.

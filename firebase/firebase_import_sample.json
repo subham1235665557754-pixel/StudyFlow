@@ -1,0 +1,154 @@
+{
+  "config": {
+    "storeName": "STUDYxPANDA",
+    "tagline": "Discover • Download • Explore",
+    "logo": "",
+    "devName": "STUDYxPANDA Team",
+    "devDesc": "Secure, premium, and lightning-fast study apps for everyone.",
+    "devLogo": "",
+    "telegram": "",
+    "youtube": "https://youtube.com/@teamrohitx",
+    "whatsapp": "https://whatsapp.com/channel/0029VbCwbw54Y9lh8r8gta29",
+    "instagram": "https://instagram.com/teamrohitx",
+    "shareText": "Download STUDYxPANDA: ",
+    "splashLogo": ""
+  },
+  "apps": {
+    "app1": {
+      "name": "RWA",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "1.1 MB",
+      "desc": "",
+      "color": "#F2C23E",
+      "shots": "",
+      "featured": false,
+      "order": 1
+    },
+    "app2": {
+      "name": "StudyRays PW",
+      "url": "",
+      "icon": "",
+      "version": "3.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#A9A3E0",
+      "shots": "",
+      "featured": true,
+      "order": 2
+    },
+    "app3": {
+      "name": "StudyIq",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#1F3A47",
+      "shots": "",
+      "featured": false,
+      "order": 3
+    },
+    "app4": {
+      "name": "CDS JOURNEY",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#808080",
+      "shots": "",
+      "featured": false,
+      "order": 4
+    },
+    "app5": {
+      "name": "PW PI",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#E8FF3B",
+      "shots": "",
+      "featured": true,
+      "order": 5
+    },
+    "app6": {
+      "name": "SelectionWay",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "0.0 MB",
+      "desc": "",
+      "color": "#00BFFF",
+      "shots": "",
+      "featured": false,
+      "order": 6
+    },
+    "app7": {
+      "name": "VidyaKul",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#5048E5",
+      "shots": "",
+      "featured": true,
+      "order": 7
+    },
+    "app8": {
+      "name": "IIT SCHOOL",
+      "url": "",
+      "icon": "",
+      "version": "0.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#1A237E",
+      "shots": "",
+      "featured": false,
+      "order": 8
+    },
+    "app9": {
+      "name": "Next Toppers",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#10B981",
+      "shots": "",
+      "featured": false,
+      "order": 9
+    },
+    "app10": {
+      "name": "Mission Jeet",
+      "url": "",
+      "icon": "",
+      "version": "1.1",
+      "size": "0.1 MB",
+      "desc": "",
+      "color": "#FF2A2A",
+      "shots": "",
+      "featured": false,
+      "order": 10
+    }
+  },
+  "announcements": {
+    "a1": {
+      "title": "Welcome to STUDYxPANDA",
+      "message": "Welcome to our app store.",
+      "priority": "normal",
+      "time": 1781076025000
+    }
+  },
+  "slides": {
+    "s1": {
+      "title": "Welcome to STUDYxPANDA",
+      "image": "",
+      "link": "",
+      "order": 1
+    }
+  }
+}

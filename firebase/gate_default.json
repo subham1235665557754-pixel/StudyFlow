@@ -1,0 +1,81 @@
+{
+  "gate_enabled": true,
+  "app_title": "STUDYxPANDA",
+  "subtitle": "Device Verification",
+  "hero_text": "",
+  "pill_text": "",
+  "enter_key_title": "Enter Key",
+  "tag_enter": "",
+  "key_hint": "Paste activation key here",
+  "btn_paste": "Paste",
+  "btn_activate": "Activate Key",
+  "get_keys_title": "Get Free Keys",
+  "tag_get": "",
+  "get_key_label": "Get free key",
+  "task_hint": "Quick task • about 1 minute",
+  "btn_how": "How to get key",
+  "how_title": "How to Get Your Key",
+  "how_steps": [
+    "Click \"Get free key\" above",
+    "Complete the simple task",
+    "Copy your activation key",
+    "Paste it above and activate"
+  ],
+  "btn_admin": "Join",
+  "social_title": "Follow us",
+  "footer_text": "Made with ♥ by STUDYxPANDA",
+  "theme_toast": "Theme: ",
+  "msg_checking": "Checking...",
+  "msg_activated": "Activated! Enjoy {time} of access",
+  "msg_bypass": "Bypass detected! This key is now invalid. Tap a server to get a new key",
+  "msg_no_key": "Tap a server and get a key first",
+  "msg_used": "This key is already used. Get a fresh one",
+  "msg_expired": "Key expired. Get a new one from a server",
+  "msg_no_net": "No internet. Check your connection and retry",
+  "msg_wrong": "Wrong key. Copy it again and retry",
+  "msg_paste_first": "Paste your key first",
+  "msg_clipboard_empty": "Clipboard is empty. Copy your key first",
+  "msg_link_error": "Couldn't create the link. Check internet or try the other server",
+  "msg_link_ok": "Finish the task, then copy your key",
+  "msg_no_app": "No app found to open this link",
+  "validity_hours": 24,
+  "min_wait_seconds": 30,
+  "key_prefix": "TEAMxROHIT-",
+  "destination": "https://translate.google.com/?sl=auto&tl=en&op=translate&text=",
+  "how_url": "https://youtu.be/Hfdmd-yPvyA",
+  "admin_url": "",
+  "telegram_url": "",
+  "youtube_url": "",
+  "whatsapp_url": "",
+  "instagram_url": "",
+  "timezone": "Asia/Kolkata",
+  "servers": [
+    {
+      "name": "(Server 1)",
+      "api": "https://arolinks.com/api",
+      "token": "90f2dbd00070729964ec45a3a9186917388568f7",
+      "json_key": "shortenedUrl"
+    },
+    {
+      "name": "(Server 2)",
+      "api": "https://arolinks.com/api",
+      "token": "90f2dbd00070729964ec45a3a9186917388568f7",
+      "json_key": "shortenedUrl"
+    }
+  ],
+  "theme": {
+    "activate_btn": "#00C853",
+    "key_icon": "#FFC107",
+    "how_btn": "#E53935",
+    "server_btn": "",
+    "paste_btn": ""
+  },
+  "update": {
+    "force_update_date": "01/01/2029",
+    "url": "",
+    "title": "Update Required",
+    "msg": "A new version is available. Please update.",
+    "btn": "Update Now"
+  },
+  "update_footer_text": "by STUDYxPANDA"
+}
