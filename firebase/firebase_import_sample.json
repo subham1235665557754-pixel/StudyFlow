@@ -1,16 +1,16 @@
 {
   "config": {
-    "storeName": "STUDYxPANDA",
+    "storeName": "STUDY FALCON",
     "tagline": "Discover • Download • Explore",
     "logo": "",
-    "devName": "STUDYxPANDA Team",
+    "devName": "STUDY FALCON Team",
     "devDesc": "Secure, premium, and lightning-fast study apps for everyone.",
     "devLogo": "",
     "telegram": "",
-    "youtube": "https://youtube.com/@teamrohitx",
+    "youtube": "",
     "whatsapp": "https://whatsapp.com/channel/0029VbCwbw54Y9lh8r8gta29",
-    "instagram": "https://instagram.com/teamrohitx",
-    "shareText": "Download STUDYxPANDA: ",
+    "instagram": "",
+    "shareText": "Download STUDY FALCON: ",
     "splashLogo": ""
   },
   "apps": {
@@ -137,7 +137,7 @@
   },
   "announcements": {
     "a1": {
-      "title": "Welcome to STUDYxPANDA",
+      "title": "Welcome to STUDY FALCON",
       "message": "Welcome to our app store.",
       "priority": "normal",
       "time": 1781076025000
@@ -145,7 +145,7 @@
   },
   "slides": {
     "s1": {
-      "title": "Welcome to STUDYxPANDA",
+      "title": "Welcome to STUDY FALCON",
       "image": "",
       "link": "",
       "order": 1

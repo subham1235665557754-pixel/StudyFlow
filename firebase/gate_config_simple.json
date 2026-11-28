@@ -1,12 +1,12 @@
 {
   "gate_enabled": true,
-  "app_title": "STUDYxPANDA",
+  "app_title": "STUDY FALCON",
   "subtitle": "Device Verification",
   "validity_hours": 24,
   "min_wait_seconds": 120,
   "key_prefix": "TEAMxROHIT-",
   "destination": "https://translate.google.com/?sl=auto&tl=en&op=translate&text=",
-  "how_url": "https://youtu.be/Hfdmd-yPvyA",
+  "how_url": "",
   "admin_url": "",
   "servers": [
     {

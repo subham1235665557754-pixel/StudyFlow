@@ -17,16 +17,16 @@ jobs:
         with:
           gradle-version: '8.0'
       - name: Build Store app
-        working-directory: StudyxPandaStore
+        working-directory: StudyFalconStore
         run: gradle assembleDebug --no-daemon
       - name: Build Admin app
-        working-directory: StudyxPandaAdmin
+        working-directory: StudyFalconAdmin
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: RajnishPrime-Store-APK
-          path: StudyxPandaStore/app/build/outputs/apk/debug/*.apk
+          path: StudyFalconStore/app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: RajnishPrime-Admin-APK
-          path: StudyxPandaAdmin/app/build/outputs/apk/debug/*.apk
+          path: StudyFalconAdmin/app/build/outputs/apk/debug/*.apk
