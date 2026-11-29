@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.studyeagle.admin'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.studyeagle.admin"
+        minSdk 21
+        targetSdk 28
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Release signing: values come from environment variables (set by the GitHub release workflow
+    // or by you in Android Studio). If they are missing, the release build is simply left unsigned.
+    signingConfigs {
+        release {
+            if (System.getenv("RP_KEYSTORE")) {
+                storeFile file(System.getenv("RP_KEYSTORE"))
+                storePassword System.getenv("RP_STORE_PASS")
+                keyAlias System.getenv("RP_KEY_ALIAS")
+                keyPassword System.getenv("RP_KEY_PASS")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (System.getenv("RP_KEYSTORE")) { signingConfig signingConfigs.release }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        // targetSdk 28 is intentional (sideloaded APK); don't let lint stop the build
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+}
