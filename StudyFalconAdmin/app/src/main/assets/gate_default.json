@@ -53,13 +53,13 @@
     {
       "name": "(Server 1)",
       "api": "https://arolinks.com/api",
-      "token": "90f2dbd00070729964ec45a3a9186917388568f7",
+      "token": "7d48c8816059dd8babd8eb3568c660bf6382d9f1",
       "json_key": "shortenedUrl"
     },
     {
       "name": "(Server 2)",
       "api": "https://arolinks.com/api",
-      "token": "90f2dbd00070729964ec45a3a9186917388568f7",
+      "token": "7d48c8816059dd8babd8eb3568c660bf6382d9f1",
       "json_key": "shortenedUrl"
     }
   ],

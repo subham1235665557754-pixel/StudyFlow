@@ -69,11 +69,11 @@ public class Store {
         public String devLogo = "";
         // developer's OWN social links (separate from the store's links below); empty = row hidden
         public String devTelegram = "", devInstagram = "", devYoutube = "", devWhatsapp = "";
-        public String telegram = "";
+        public String telegram = "https://t.me/STIDYEAGLE";
         // YouTube links inside websites: redirect (open YOUR channel) | block | allow | blockall (also embedded players)
         public String ytMode = "redirect";
         public String youtube = "";
-        public String whatsapp = "https://whatsapp.com/channel/0029VbCwbw54Y9lh8r8gta29";
+        public String whatsapp = "https://whatsapp.com/channel/0029VbEPzf2JENxz98kvJP2L";
         public String instagram = "";
         public String shareText = "Download STUDY FALCON: ";
         // maintenance mode + force update (set from the Admin app, Control tab)

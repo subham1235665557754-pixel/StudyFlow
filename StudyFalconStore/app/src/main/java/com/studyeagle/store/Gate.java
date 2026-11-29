@@ -94,7 +94,7 @@ public class Gate {
                 Server s = new Server();
                 s.name = "(Server " + i + ")";
                 s.api = "https://arolinks.com/api";
-                s.token = "90f2dbd00070729964ec45a3a9186917388568f7";
+                s.token = "7d48c8816059dd8babd8eb3568c660bf6382d9f1";
                 servers.add(s);
             }
         }
