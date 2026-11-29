@@ -37,7 +37,7 @@ public class LoginActivity extends Activity {
         LinearLayout.LayoutParams lp = A.lp(this, A.dp(this, 72), A.dp(this, 72), 0, 0, 0, 16);
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         root.addView(logo, lp);
-        TextView t = A.text(this, "STUDY FALCON Admin", 24, A.TXT, true);
+        TextView t = A.text(this, "STUDY EAGLE Admin", 24, A.TXT, true);
         t.setGravity(Gravity.CENTER);
         root.addView(t);
         TextView s = A.text(this, "Sign in with your Firebase admin email", 13, A.SUB, false);

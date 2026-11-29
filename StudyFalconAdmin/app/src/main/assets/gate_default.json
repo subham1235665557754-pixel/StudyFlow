@@ -1,6 +1,6 @@
 {
   "gate_enabled": true,
-  "app_title": "STUDY FALCON",
+  "app_title": "STUDY EAGLE",
   "subtitle": "Device Verification",
   "hero_text": "",
   "pill_text": "",
@@ -23,7 +23,7 @@
   ],
   "btn_admin": "Join",
   "social_title": "Follow us",
-  "footer_text": "Made with ♥ by STUDY FALCON",
+  "footer_text": "Made with ♥ by STUDY EAGLE",
   "theme_toast": "Theme: ",
   "msg_checking": "Checking...",
   "msg_activated": "Activated! Enjoy {time} of access",
@@ -44,9 +44,9 @@
   "destination": "https://translate.google.com/?sl=auto&tl=en&op=translate&text=",
   "how_url": "",
   "admin_url": "",
-  "telegram_url": "",
+  "telegram_url": "https://t.me/STIDYEAGLE",
   "youtube_url": "",
-  "whatsapp_url": "",
+  "whatsapp_url": "https://whatsapp.com/channel/0029VbEPzf2JENxz98kvJP2L",
   "instagram_url": "",
   "timezone": "Asia/Kolkata",
   "servers": [
@@ -77,5 +77,5 @@
     "msg": "A new version is available. Please update.",
     "btn": "Update Now"
   },
-  "update_footer_text": "by STUDY FALCON"
+  "update_footer_text": "by STUDY EAGLE"
 }
