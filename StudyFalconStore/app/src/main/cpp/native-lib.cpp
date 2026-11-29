@@ -16,7 +16,7 @@ static const int kLen = 13;
 static const char kExpected[] = "";
 
 EXPORT jbyteArray JNICALL
-Java_com_studyxpanda_store_Native_key(JNIEnv *env, jclass) {
+Java_com_studyeagle_store_Native_key(JNIEnv *env, jclass) {
     unsigned char buf[64];
     int n = kLen < 64 ? kLen : 64;
     for (int i = 0; i < n; i++) buf[i] = (unsigned char) (kEnc[i] ^ ((0x5A + i * 7) & 0xFF));
@@ -38,7 +38,7 @@ static void norm(const char *in, char *out, int max) {
 // true  = signature OK (or check not configured yet)
 // false = this APK was NOT signed with your key
 EXPORT jboolean JNICALL
-Java_com_studyxpanda_store_Native_sigOk(JNIEnv *env, jclass, jstring hex) {
+Java_com_studyeagle_store_Native_sigOk(JNIEnv *env, jclass, jstring hex) {
     if (kExpected[0] == 0) return JNI_TRUE;
     if (hex == nullptr) return JNI_FALSE;
     const char *h = env->GetStringUTFChars(hex, nullptr);
@@ -51,6 +51,6 @@ Java_com_studyxpanda_store_Native_sigOk(JNIEnv *env, jclass, jstring hex) {
 }
 
 EXPORT jboolean JNICALL
-Java_com_studyxpanda_store_Native_sigConfigured(JNIEnv *, jclass) {
+Java_com_studyeagle_store_Native_sigConfigured(JNIEnv *, jclass) {
     return kExpected[0] != 0 ? JNI_TRUE : JNI_FALSE;
 }
