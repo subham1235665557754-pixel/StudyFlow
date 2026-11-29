@@ -1,16 +1,16 @@
 {
   "config": {
-    "storeName": "STUDY FALCON",
+    "storeName": "STUDY EAGLE",
     "tagline": "Discover • Download • Explore",
     "logo": "",
-    "devName": "STUDY FALCON Team",
+    "devName": "STUDY EAGLE Team",
     "devDesc": "Secure, premium, and lightning-fast study apps for everyone.",
     "devLogo": "",
     "telegram": "",
     "youtube": "",
     "whatsapp": "https://whatsapp.com/channel/0029VbCwbw54Y9lh8r8gta29",
     "instagram": "",
-    "shareText": "Download STUDY FALCON: ",
+    "shareText": "Download STUDY EAGLE: ",
     "splashLogo": ""
   },
   "apps": {
@@ -137,7 +137,7 @@
   },
   "announcements": {
     "a1": {
-      "title": "Welcome to STUDY FALCON",
+      "title": "Welcome to STUDY EAGLE",
       "message": "Welcome to our app store.",
       "priority": "normal",
       "time": 1781076025000
@@ -145,7 +145,7 @@
   },
   "slides": {
     "s1": {
-      "title": "Welcome to STUDY FALCON",
+      "title": "Welcome to STUDY EAGLE",
       "image": "",
       "link": "",
       "order": 1
