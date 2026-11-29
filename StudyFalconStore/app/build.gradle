@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.studyfalcon.store'
+    namespace 'com.studyeagle.store'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.studyfalcon.store"
+        applicationId "com.studyeagle.store"
         minSdk 21
         targetSdk 28
         versionCode 4
