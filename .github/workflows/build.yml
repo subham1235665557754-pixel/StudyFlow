@@ -24,9 +24,9 @@ jobs:
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: RajnishPrime-Store-APK
+          name: STUDYEAGLE-Store-APK
           path: StudyEagleStore/app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: RajnishPrime-Admin-APK
+          name: STUDYEAGLE-Admin-APK
           path: StudyEagleAdmin/app/build/outputs/apk/debug/*.apk
