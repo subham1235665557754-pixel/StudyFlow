@@ -140,7 +140,7 @@ public class Store {
         String v = o.optString(k, def);
         return v == null ? def : v;
     }
-    public static synchronized void parse(String root) {
+        public static synchronized void parse(String root) {
         List<AppItem> la = new ArrayList<AppItem>();
         List<Slide> ls = new ArrayList<Slide>();
         List<Notice> ln = new ArrayList<Notice>();
@@ -315,8 +315,8 @@ public class Store {
         tiles = lt;
         hub = hb;
         cfg = cf;
-    }
-    public static synchronized void parseHubNodes(String hubJson, String tilesJson) {
+        }
+        public static synchronized void parseHubNodes(String hubJson, String tilesJson) {
         try {
             JSONObject h = (hubJson == null || hubJson.trim().length() < 3 || hubJson.trim().equals("null")) ? null : new JSONObject(hubJson);
             JSONObject t = (tilesJson == null || tilesJson.trim().length() < 3 || tilesJson.trim().equals("null")) ? null : new JSONObject(tilesJson);
@@ -412,3 +412,8 @@ public class Store {
                 public int compare(Notice a, Notice b) {
                     return a.time == b.time ? 0 : (a.time < b.time ? 1 : -1);
                 }
+            });
+        }
+        return ln;
+    }
+}
