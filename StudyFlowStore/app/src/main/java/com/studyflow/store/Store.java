@@ -88,8 +88,6 @@ public class Store {
     public static SharedPreferences sp(Context c) {
         return c.getApplicationContext().getSharedPreferences("store", 0);
     }
-    // Admin wali chabi - MUST be same as Cfg.OBF_KEY in Admin app
-    // Isse Admin ka enc2: Store me khulega, hacker se bacha rahega
     private static byte[] ADMIN_KEY() {
         try { return "TG-StudyFlow".getBytes("UTF-8"); }
         catch (Exception e) { return "TG-StudyFlow".getBytes(); }
@@ -411,4 +409,6 @@ public class Store {
                 ln.add(x);
             }
             Collections.sort(ln, new Comparator<Notice>() {
-                pu
+                public int compare(Notice a, Notice b) {
+                    return a.time == b.time ? 0 : (a.time < b.time ? 1 : -1);
+                }
