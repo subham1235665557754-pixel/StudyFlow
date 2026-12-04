@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.studyflow.store'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.studyflow.store"
+        minSdk 21
+        targetSdk 28
+        versionCode 4
+        versionName "4.0"
+        ndk {
+            // all common phone CPUs -> installs and runs on every Android phone
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    // Release signing: values come from environment variables (set by the GitHub release workflow
+    // or by you in Android Studio). If they are missing, the release build is simply left unsigned.
+    signingConfigs {
+        release {
+            if (System.getenv("RP_KEYSTORE")) {
+                storeFile file(System.getenv("RP_KEYSTORE"))
+                storePassword System.getenv("RP_STORE_PASS")
+                keyAlias System.getenv("RP_KEY_ALIAS")
+                keyPassword System.getenv("RP_KEY_PASS")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (System.getenv("RP_KEYSTORE")) { signingConfig signingConfigs.release }
+            // Shrinks + renames classes/methods (a,b,c...) and removes unused code.
+            // Makes decompiled output (dex2jar/jadx) far less readable; does not block it entirely.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // Keep debug builds unobfuscated and uncompressed so AIDE can build/run them fast.
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        // targetSdk 28 is intentional (sideloaded APK); don't let lint stop the build
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+}

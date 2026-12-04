@@ -1,16 +1,16 @@
 {
   "config": {
-    "storeName": "STUDY EAGLE",
+    "storeName": "STUDY FLOW",
     "tagline": "Discover • Download • Explore",
     "logo": "",
-    "devName": "STUDY EAGLE Team",
+    "devName": "STUDY FLOW Team",
     "devDesc": "Secure, premium, and lightning-fast study apps for everyone.",
     "devLogo": "",
     "telegram": "",
     "youtube": "",
     "whatsapp": "https://whatsapp.com/channel/0029VbCwbw54Y9lh8r8gta29",
     "instagram": "",
-    "shareText": "Download STUDY EAGLE: ",
+    "shareText": "Download STUDY FLOW: ",
     "splashLogo": ""
   },
   "apps": {
@@ -137,7 +137,7 @@
   },
   "announcements": {
     "a1": {
-      "title": "Welcome to STUDY EAGLE",
+      "title": "Welcome to STUDY FLOW",
       "message": "Welcome to our app store.",
       "priority": "normal",
       "time": 1781076025000
@@ -145,7 +145,7 @@
   },
   "slides": {
     "s1": {
-      "title": "Welcome to STUDY EAGLE",
+      "title": "Welcome to STUDY FLOW",
       "image": "",
       "link": "",
       "order": 1
@@ -153,7 +153,7 @@
   },
   "gate": {
     "gate_enabled": true,
-    "app_title": "STUDY EAGLE",
+    "app_title": "STUDY FLOW",
     "subtitle": "Device Verification",
     "hero_text": "",
     "pill_text": "",

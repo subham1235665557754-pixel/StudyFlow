@@ -17,16 +17,16 @@ jobs:
         with:
           gradle-version: '8.0'
       - name: Build Store app
-        working-directory: StudyEagleStore
+        working-directory: StudyFlowStore
         run: gradle assembleDebug --no-daemon
       - name: Build Admin app
-        working-directory: StudyEagleAdmin
+        working-directory: StudyFlowAdmin
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: STUDYEAGLE-Store-APK
-          path: StudyEagleStore/app/build/outputs/apk/debug/*.apk
+          name: STUDYFLOW-Store-APK
+          path: StudyFlowStore/app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: STUDYEAGLE-Admin-APK
-          path: StudyEagleAdmin/app/build/outputs/apk/debug/*.apk
+          name: STUDYFLOW-Admin-APK
+          path: StudyFlowAdmin/app/build/outputs/apk/debug/*.apk
