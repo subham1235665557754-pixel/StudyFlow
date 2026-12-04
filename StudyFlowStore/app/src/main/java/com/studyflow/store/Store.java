@@ -88,6 +88,12 @@ public class Store {
     public static SharedPreferences sp(Context c) {
         return c.getApplicationContext().getSharedPreferences("store", 0);
     }
+    // Admin wali chabi - MUST be same as Cfg.OBF_KEY in Admin app
+    // Isse Admin ka enc2: Store me khulega, hacker se bacha rahega
+    private static byte[] ADMIN_KEY() {
+        try { return "TG-StudyFlow".getBytes("UTF-8"); }
+        catch (Exception e) { return "TG-StudyFlow".getBytes(); }
+    }
     private static byte[] xor(byte[] b) throws Exception {
         byte[] k = Native.keyBytes();
         for (int i = 0; i < b.length; i++) b[i] = (byte) (b[i] ^ k[i % k.length]);
@@ -96,12 +102,12 @@ public class Store {
     public static String enc(String s) {
         if (s == null || s.length() == 0) return "";
         if (s.startsWith(Crypt.PFX)) return s;
-        try { return Crypt.encrypt(Native.keyBytes(), s); } catch (Exception e) { return s; }
+        try { return Crypt.encrypt(ADMIN_KEY(), s); } catch (Exception e) { return s; }
     }
     public static String dec(String s) {
         if (s == null) return "";
         if (s.startsWith(Crypt.PFX)) {
-            try { return Crypt.decrypt(Native.keyBytes(), s); } catch (Exception e) { return ""; }
+            try { return Crypt.decrypt(ADMIN_KEY(), s); } catch (Exception e) { return ""; }
         }
         if (!s.startsWith("enc:")) return s;
         try { return new String(xor(Base64.decode(s.substring(4), Base64.URL_SAFE | Base64.NO_WRAP)), "UTF-8"); } catch (Exception e) { return ""; }
@@ -405,11 +411,4 @@ public class Store {
                 ln.add(x);
             }
             Collections.sort(ln, new Comparator<Notice>() {
-                public int compare(Notice a, Notice b) {
-                    return a.time == b.time ? 0 : (a.time < b.time ? 1 : -1);
-                }
-            });
-        }
-        return ln;
-    }
-}
+                pu
