@@ -252,18 +252,73 @@ public class Store {
                         x.hideHeader = a.optBoolean("hideHeader", true);
                         x.hideCss = s(a, "hideCss", "");
                         x.showTitle = a.optBoolean("showTitle", false);
+                        // ===== FIX START: Admin kisi bhi format me URL bheje, sab pakad lo =====
                         JSONArray sa = a.optJSONArray("servers");
                         if (sa != null) {
                             for (int k = 0; k < sa.length(); k++) {
+                                // Case 1: servers = ["https://..."] - sirf string
+                                Object rawObj = sa.opt(k);
+                                if (rawObj instanceof String) {
+                                    String su = dec(((String) rawObj).trim());
+                                    if (su.length() > 0) {
+                                        x.srvNames.add("Server " + (x.srvNames.size() + 1));
+                                        x.srvUrls.add(su);
+                                    }
+                                    continue;
+                                }
+                                // Case 2: servers = [{name, url/link/website}]
                                 JSONObject so = sa.optJSONObject(k);
                                 if (so == null) continue;
                                 String su = dec(s(so, "url", ""));
+                                if (su.length() == 0) su = dec(s(so, "link", ""));
+                                if (su.length() == 0) su = dec(s(so, "website", ""));
+                                if (su.length() == 0) su = dec(s(so, "value", ""));
                                 if (su.length() == 0) continue;
                                 String sn = s(so, "name", "");
+                                if (sn.length() == 0) sn = s(so, "title", "");
                                 x.srvNames.add(sn.length() > 0 ? sn : "Server " + (x.srvNames.size() + 1));
                                 x.srvUrls.add(su);
                             }
                         }
+                        // Case 3: Firebase servers ko Map {"0":{...}} bana deta hai
+                        JSONObject sm = a.optJSONObject("servers");
+                        if (sm != null) {
+                            ArrayList<String> mKeys = new ArrayList<String>();
+                            Iterator<String> mIt = sm.keys();
+                            while (mIt.hasNext()) mKeys.add(mIt.next());
+                            Collections.sort(mKeys);
+                            for (String key : mKeys) {
+                                Object rawObj = sm.opt(key);
+                                if (rawObj instanceof String) {
+                                    String su = dec(((String) rawObj).trim());
+                                    if (su.length() > 0) {
+                                        x.srvNames.add("Server " + (x.srvNames.size() + 1));
+                                        x.srvUrls.add(su);
+                                    }
+                                    continue;
+                                }
+                                JSONObject so = sm.optJSONObject(key);
+                                if (so == null) continue;
+                                String su = dec(s(so, "url", ""));
+                                if (su.length() == 0) su = dec(s(so, "link", ""));
+                                if (su.length() == 0) su = dec(s(so, "website", ""));
+                                if (su.length() == 0) su = dec(s(so, "value", ""));
+                                if (su.length() == 0) continue;
+                                String sn = s(so, "name", "");
+                                if (sn.length() == 0) sn = s(so, "title", "");
+                                x.srvNames.add(sn.length() > 0 ? sn : "Server " + (x.srvNames.size() + 1));
+                                x.srvUrls.add(su);
+                            }
+                        }
+                        // Case 4: Admin ne url ko alag naam se save kiya ho
+                        if (x.srvUrls.isEmpty() && x.url.length() == 0) {
+                            String[] keys2 = {"link", "website", "websiteUrl", "webUrl", "appUrl", "serverUrl", "server1", "server1Url"};
+                            for (String kk : keys2) {
+                                String v = dec(s(a, kk, "")).trim();
+                                if (v.length() > 0) { x.url = v; break; }
+                            }
+                        }
+                        // ===== FIX END =====
                         if (x.srvUrls.isEmpty() && x.url.length() > 0) {
                             x.srvNames.add("Server 1");
                             x.srvUrls.add(x.url);
@@ -376,57 +431,4 @@ public class Store {
             t.icon = nz(s(a, "icon", ""), "web");
             t.color = s(a, "color", "");
             t.order = a.optLong("order", 999);
-            if (t.title.trim().length() > 0) l.add(t);
-        }
-        Collections.sort(l, new Comparator<Tile>() {
-            public int compare(Tile a, Tile b) {
-                return a.order == b.order ? 0 : (a.order < b.order ? -1 : 1);
-            }
-        });
-        return l;
-    }
-
-    public static Hub parseHub(JSONObject o) {
-        Hub h = new Hub();
-        if (o == null) return h;
-        h.title = nz(s(o, "title", ""), h.title);
-        h.sub = nz(s(o, "sub", ""), h.sub);
-        h.tip = s(o, "tip", "");
-        h.tipLink = dec(s(o, "tipLink", ""));
-        h.hideDoubt = o.optBoolean("hideDoubt", false);
-        h.hideFocus = o.optBoolean("hideFocus", false);
-        h.hideTasks = o.optBoolean("hideTasks", false);
-        h.hideNotes = o.optBoolean("hideNotes", false);
-        h.hideCards = o.optBoolean("hideCards", false);
-        h.hideRes = o.optBoolean("hideResources", false);
-        return h;
-    }
-
-    // newest first
-    public static List<Notice> parseNotices(JSONObject no) {
-        List<Notice> ln = new ArrayList<Notice>();
-        if (no != null) {
-            Iterator<String> it = no.keys();
-            while (it.hasNext()) {
-                String id = it.next();
-                JSONObject n = no.optJSONObject(id);
-                if (n == null) continue;
-                Notice x = new Notice();
-                x.id = id;
-                x.title = s(n, "title", "");
-                x.message = s(n, "message", "");
-                x.priority = s(n, "priority", "normal");
-                x.image = s(n, "image", "");
-                x.link = dec(s(n, "link", ""));
-                x.time = n.optLong("time", 0);
-                ln.add(x);
-            }
-            Collections.sort(ln, new Comparator<Notice>() {
-                public int compare(Notice a, Notice b) {
-                    return a.time == b.time ? 0 : (a.time < b.time ? 1 : -1);
-                }
-            });
-        }
-        return ln;
-    }
-}
+            if (t.title.trim().lengt
